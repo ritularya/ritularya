@@ -16,9 +16,6 @@
   Hi, I'm Ritul. I write C that checks whether RDMA packets behave exactly the way specs say they should.
   These days that means conformance tests for Meta at <b>Keysight</b>.
 </p>
-<p align="center">
-  Off the clock, I draw. Packet, the cat, supervises both.
-</p>
 
 <br>
 
