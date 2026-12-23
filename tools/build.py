@@ -22,8 +22,8 @@ ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets"
 # ==========================================================================
 CONTENT = {
     # Your quote. It is wrapped automatically (desktop and mobile versions).
-    "quote": "Your favourite quote goes here: a line you keep coming back to.",
-    "quote_by": "— someone wise",
+    "quote": "Every day it gets a little easier, but you gotta do it everyday — That's the hard part. But it does get easier.",
+    "quote_by": "— the jogging Baboon",
     "designation": "Research and Development",
     "descriptors": ("Software Engineer", "RDMA Protocols", "Illustrator"),
     "experience": [
