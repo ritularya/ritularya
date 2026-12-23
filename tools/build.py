@@ -24,98 +24,51 @@ CONTENT = {
     # Your quote. It is wrapped automatically (desktop and mobile versions).
     "quote": "Your favourite quote goes here: a line you keep coming back to.",
     "quote_by": "— someone wise",
+    "designation": "RESEARCH AND DEVELOPMENT",
+    "descriptors": (("SOFTWARE ENGINEER",), ("RDMA PROTOCOLS", "ILLUSTRATOR")),
     "experience": [
         {
-            "file": "exp-keysight-engineer",
-            "bar": "EXPERIENCE.LOG",
+            "bar": "NOW.LOG",
             "role": "R&D Engineer 1, Software",
-            "org": "Keysight Technologies · Kolkata",
-            "when": "AUG 2025 → NOW",
-            "lines": [
-                "Writing C conformance tests for Meta-RoCE,",
-                "Meta's RDMA transport for AI accelerators.",
-            ],
-            "points": [
-                ("65+", "test variants, shipped in staged releases"),
-                ("★", "Keysight division excellence award (team)"),
-            ],
-            "icon": "packet",
+            "org": "Keysight Technologies, Kolkata",
+            "when": "August 2025 – Present",
+            "lines": ["Writing C conformance tests for Meta-RoCE."],
         },
         {
-            "file": "exp-keysight-intern",
-            "bar": "EXPERIENCE.LOG",
+            "bar": "BEFORE.LOG",
             "role": "R&D Intern",
-            "org": "Keysight Technologies · Kolkata",
-            "when": "JUL 2024 → JUL 2025",
-            "lines": [
-                "Helped move Soft-RoCE (RoCEv2) out of the",
-                "kernel and into multithreaded user space.",
-            ],
-            "points": [
-                ("✓", "virtual RDMA device discovery"),
-                ("5/20", "interns picked to demo to leadership"),
-            ],
-            "icon": "nic",
-        },
-    ],
-    "projects": [
-        {
-            "file": "proj-meta-roce",
-            "bar": "CONFORMANCE/",
-            "name": "Meta-RoCE conformance",
-            "kind": "work · C · IxANVL",
-            "lines": [
-                "Test variants for reliability, sequence",
-                "numbering, congestion control and packet",
-                "formats — debugged one pcap at a time.",
-            ],
-            "tags": ["C", "IXANVL", "PCAP", "GDB"],
-            "note": "closed source · shipped to Meta",
-            "icon": "ixanvl",
-        },
-        {
-            "file": "proj-soft-roce",
-            "bar": "SOFT-ROCE/",
-            "name": "Soft-RoCE, in user space",
-            "kind": "internship · C · Linux RDMA",
-            "lines": [
-                "A RoCEv2 HCA that skips the kernel's",
-                "InfiniBand core: memory ops, timers and",
-                "packet I/O, all in user space.",
-            ],
-            "tags": ["C", "RDMA", "LINUX", "PYTEST"],
-            "note": "published · IPCOM000277628D",
-            "icon": "nic",
+            "org": "Keysight Technologies, Kolkata",
+            "when": "July 2024 – July 2025",
+            "lines": ["Helped move Soft-RoCE out of the kernel",
+                      "into a multithreaded implementation."],
         },
     ],
 }
 
 # ==========================================================================
 # THEMES
+# Light: soft pastel pink & blue, navy ink for contrast.
+# Dark: the original neon relationships, lifted slightly lighter and softer.
 # ==========================================================================
 LIGHT = dict(
     name="light",
-    card="#FFFBF3", card2="#FFF1E0", line="#262A56", text="#262A56",
-    muted="#5D618F", pink="#FF9CC8", pink2="#E2559A", cyan="#9BE0F6",
-    cyan2="#1F94BF", lilac="#CBBDFF", yellow="#FFCB52", shadow="#262A56",
-    bar="#FFADD1", bar2="#A8E5F8", bartext="#262A56", btn="#FFFBF3",
-    skyA="#FFE6F1", skyB="#E2F3FF", grid="#F4A7C9", gridop="0.55",
-    name1="#262A56", name2="#FF8CC0", name3="#7FD6F2",
-    l_eth="#FFF1E0", l_ip="#D9F3FC", l_udp="#E7E0FF", l_bth="#FFD9EA",
-    l_data="#FFF6D8", l_icrc="#EFEFF7", screen="#20244F", mtn="#C7D9F5",
-    mtnsnow="#FFFFFF",
+    card="#FFFBF5", card2="#FDF1EA", line="#262A56", text="#262A56",
+    muted="#5D618F", pink="#F7C3D9", pink2="#C2588C", cyan="#C2E4F3",
+    cyan2="#4A92B6", yellow="#F6C866", shadow="#262A56",
+    bar="#F8CADF", bar2="#C6E6F4", bartext="#262A56", btn="#FFFBF5",
+    skyA="#FCEFF5", skyB="#EAF4FB", grid="#EDBFD4", gridop="0.6",
+    name1="#262A56", name2="#F2AFCD", name3="#A9D6EA", screen="#20244F",
+    ico_c="#C2E4F3", ico_p="#F4B5D0",
 )
 DARK = dict(
     name="dark",
-    card="#15183A", card2="#1E2250", line="#9AA2FF", text="#F5F0FF",
-    muted="#AEB3E0", pink="#FF7AB8", pink2="#FF8CC6", cyan="#6FE3F7",
-    cyan2="#7DE9FB", lilac="#A796FF", yellow="#FFD36B", shadow="#FF7AB8",
-    bar="#FF7AB8", bar2="#6FE3F7", bartext="#14162E", btn="#FFE3F0",
-    skyA="#251C55", skyB="#0E2546", grid="#FF7AB8", gridop="0.35",
-    name1="#FFF4E6", name2="#FF5FA8", name3="#3FCDEB",
-    l_eth="#262A5C", l_ip="#173A5C", l_udp="#2E2766", l_bth="#4A1E4F",
-    l_data="#2F2B45", l_icrc="#1E2147", screen="#0B0D24", mtn="#2D3470",
-    mtnsnow="#E9E6FF",
+    card="#15183A", card2="#1E2250", line="#A3AAFF", text="#F5F0FF",
+    muted="#B3B8E2", pink="#FF97C7", pink2="#FFA9D2", cyan="#8EE5F5",
+    cyan2="#9FEAF8", yellow="#FFD77A", shadow="#FF97C7",
+    bar="#FF9DCB", bar2="#90E3F4", bartext="#14162E", btn="#FFE6F2",
+    skyA="#251C55", skyB="#0E2546", grid="#FF97C7", gridop="0.35",
+    name1="#FFF4E6", name2="#FF86BE", name3="#6DD6EE", screen="#0B0D24",
+    ico_c="#8EE5F5", ico_p="#FF97C7",
 )
 THEMES = (LIGHT, DARK)
 
@@ -129,7 +82,7 @@ SERIF = "Georgia,'Iowan Old Style','Palatino Linotype',Palatino,'Times New Roman
 
 def icon_palette(T):
     return {"k": T["line"] if T["name"] == "dark" else "#262A56",
-            "c": "#9BE0F6", "w": "#FFFDF8", "p": "#FF9CC8", "y": "#FFCB52",
+            "c": T["ico_c"], "w": "#FFFDF8", "p": T["ico_p"], "y": "#FFCB52",
             "n": "#262A56", "o": "#F29B4B", "d": "#D9722F"}
 
 
@@ -395,17 +348,16 @@ def computer(T, cxu, base, u):
     K, C1, C2 = "#262A56", "#FFF1D6", "#E9D2A8"
     b.append(R(0, 0, 28, 22, K) + R(1, 1, 27, 21, C1) + R(1, 18, 27, 21, C2))
     b.append(R(3, 3, 25, 17, K) + R(4, 4, 24, 16, T["screen"]))
-    b.append(R(4, 19, 6, 20, "#FF8DBF") + R(7, 19, 9, 20, "#7FD6F2") + R(22, 19, 24, 20, K))
+    b.append(R(4, 19, 6, 20, T["pink"]) + R(7, 19, 9, 20, T["cyan"]) + R(22, 19, 24, 20, K))
     for i in range(3):
         b.append(R(26, 4 + i * 2, 27, 5 + i * 2, C2))
     b.append(R(10, 22, 18, 24, K) + R(11, 22, 17, 23, C2))
     b.append(R(1, 24, 27, 28, K) + R(2, 24, 26, 27, C1))
     for i in range(11):
         b.append(R(3 + i * 2, 25, 4 + i * 2, 26, C2))
-    # screen: a packet list scrolling like a capture, one row at a time
     sx, sy, sw, sh = cxu + 4 * u, cyu + 4 * u, 20 * u, 12 * u
-    rows = [(9, "#7FD6F2"), (6, "#FF8DBF"), (11, "#7FD6F2"), (7, "#FFCB52"),
-            (10, "#7FD6F2"), (5, "#FF8DBF"), (12, "#7FD6F2"), (8, "#7FD6F2")]
+    P, C, Y = "#FF9CC8", "#8EDDF2", "#FFCB52"
+    rows = [(9, C), (6, P), (11, C), (7, Y), (10, C), (5, P), (12, C), (8, C)]
     k = u / 5
     rh = 10 * k
     b.append(f'<clipPath id="scrc"><rect x="{f(sx)}" y="{f(sy)}" width="{f(sw)}" height="{f(sh)}"/></clipPath>'
@@ -436,22 +388,22 @@ def cat_on_books(T, bx, base, u):
     return "".join(b) + svg, css
 
 
-def test_dialog(T, dx, dy, dw=176, dh=64):
+def test_dialog(T, dx, dy, dw=164, dh=60):
     """Tiny floating test-runner window: progress fills, then PASS."""
     b, css = [], []
     b.append(rect(dx + 4, dy + 4, dw, dh, T["shadow"], ' opacity="0.5"'))
     b.append(box(dx, dy, dw, dh, T["card"], T["line"], 2))
     b.append(rect(dx + 2, dy + 2, dw - 4, 16, T["bar2"]))
-    b.append(ptext("TEST.RUN", dx + 8, dy + 5, 1.5, T["bartext"] if T["name"] == "dark" else T["text"]))
-    b.append(box(dx + 10, dy + 28, dw - 64, 14, T["card2"], T["line"], 2))
+    b.append(ptext("TEST.RUN", dx + 8, dy + 5, 1.5, T["bartext"]))
+    b.append(box(dx + 10, dy + 26, dw - 62, 14, T["card2"], T["line"], 2))
     segs = 10
-    seg_w = (dw - 64 - 8) / segs
+    seg_w = (dw - 62 - 8) / segs
     for i in range(segs):
-        b.append(rect(dx + 14 + i * seg_w, dy + 32, seg_w - 2, 6, T["cyan2"], f' class="pg{i}"'))
+        b.append(rect(dx + 14 + i * seg_w, dy + 30, seg_w - 2, 6, T["cyan2"], f' class="pg{i}"'))
         css.append(frames_css(f"pg{i}", [(int(5 + i * 6), 96)], 8, True))
-    b.append(ptext("PASS", dx + dw - 46, dy + 31, 1.5, T["pink2"], extra=' class="pass"'))
-    b.append(ptext("RUNNING", dx + 10, dy + 47, 1.2, T["muted"], extra=' class="run"'))
-    b.append(ptext("ALL GREEN", dx + 10, dy + 47, 1.2, T["muted"], extra=' class="done"'))
+    b.append(ptext("PASS", dx + dw - 44, dy + 29, 1.5, T["pink2"], extra=' class="pass"'))
+    b.append(ptext("RUNNING", dx + 10, dy + 45, 1.2, T["muted"], extra=' class="run"'))
+    b.append(ptext("ALL GREEN", dx + 10, dy + 45, 1.2, T["muted"], extra=' class="done"'))
     css.append(frames_css("pass", [(66, 96)], 8, True))
     css.append(frames_css("done", [(66, 96)], 8, True))
     css.append(frames_css("run", [(0, 66), (96, 100)], 8, False))
@@ -483,23 +435,39 @@ def sky_and_floor(T, ix, iy, iw, ih, horizon, vx, fade_w):
     return "".join(b)
 
 
-def name_block(T, nx, ny, s, css):
-    b = [ptext("HELLO, WORLD! I'M", nx + 2, ny - 28, 2, T["pink2"])]
+def name_block(T, nx, ny, s, gap, css):
+    """HELLO line, RITUL / ARYA with a chromatic offset, cursor, ink marks."""
+    b = [ptext("HELLO, WORLD! I'M", nx + 2, ny - 30, 2, T["pink2"])]
     for i, word in enumerate(("RITUL", "ARYA")):
-        yy = ny + i * (7 * s + 16)
+        yy = ny + i * (7 * s + gap)
         b.append(ptext(word, nx + s * 2 / 3, yy + s * 2 / 3, s, T["name3"]))
         b.append(ptext(word, nx + s / 3, yy + s / 3, s, T["name2"]))
         b.append(ptext(word, nx, yy, s, T["name1"]))
-    cx = nx + pf.width("ARYA", s) + 14
-    cy = ny + (7 * s + 16)
-    b.append(rect(cx, cy + 6 * s, 5 * s - 6, s, T["pink2"], ' class="cur"'))
+    cx = nx + pf.width("ARYA", s) + 12
+    cy = ny + (7 * s + gap)
+    b.append(rect(cx, cy + 6 * s, 5 * s - 4, s, T["pink2"], ' class="cur"'))
     css.append(frames_css("cur", [(0, 50)], 1.1, True))
-    b.append(hand_marks(nx + pf.width("RITUL", s) + 22, ny + 14, T["pink2"]))
+    b.append(hand_marks(nx + pf.width("RITUL", s) + 18, ny + 10, T["pink2"], scale=s / 9 + 0.12))
     return "".join(b)
 
 
-HERO_DESC = ("A retro desktop window: the name RITUL ARYA in pixel letters, and a pixel-art "
-             "orange cat sitting on two sketchbooks beside an old computer that scrolls a packet capture.")
+def descriptor_block(T, x, y):
+    """'RESEARCH AND DEVELOPMENT' plus the descriptor chips. Returns bottom y."""
+    b = [ptext(CONTENT["designation"], x, y, 2, T["text"])]
+    yy = y + 26
+    for labels in CONTENT["descriptors"]:
+        cx = x
+        for label in labels:
+            svg, w = chip(cx, yy, label, T, fill=T["card"])
+            b.append(svg)
+            cx += w + 10
+        yy += 34
+    return "".join(b)
+
+
+HERO_DESC = ("A retro desktop window: RITUL ARYA in pixel letters, Research and Development; "
+             "software engineer, RDMA protocols, illustrator. A pixel-art orange cat sits on two "
+             "sketchbooks beside an old computer that scrolls a packet capture.")
 
 
 def build_hero(T):
@@ -509,168 +477,109 @@ def build_hero(T):
     iw, ih = ww - 2 * t, wh - 2 * t - 26 - t
     css = [SPARKLE_CSS, BOIL_CSS]
     b = [window(wx, wy, ww, wh, T, "RITUL.OS  ~/HOME")]
-    b.append(sky_and_floor(T, ix, iy, iw, ih, 240, 660, 480))
-    b.append(name_block(T, 46, 86, 9, css))
-    for row, labels in enumerate((("SOFTWARE ENGINEER",), ("RDMA & PROTOCOLS", "ILLUSTRATOR"))):
-        cx, cy = 46, 246 + row * 36
-        for label in labels:
-            svg, w = chip(cx, cy, label, T, fill=T["card"])
-            b.append(svg)
-            cx += w + 10
-    u, base = 5, 292
-    for fn in (lambda: computer(T, 494, base, u), lambda: cat_on_books(T, 656, base, u),
-               lambda: test_dialog(T, 586, 52)):
+    b.append(sky_and_floor(T, ix, iy, iw, ih, 244, 660, 470))
+    b.append(name_block(T, 46, 86, 7, 20, css))
+    b.append(descriptor_block(T, 46, 228))
+    u, base = 4, 300
+    for fn in (lambda: computer(T, 500, base, u), lambda: cat_on_books(T, 652, base, u),
+               lambda: test_dialog(T, 590, 64)):
         svg, c = fn()
         b.append(svg)
         css.append(c)
     for (sx_, sy_, u_, col, d, dur) in (
-        (800, 150, 4, T["pink2"], 0.0, 3.4), (470, 112, 3, T["cyan2"], 1.2, 2.9),
-        (402, 64, 4, T["cyan2"], 2.2, 3.8), (642, 140, 3, T["yellow"], 0.6, 3.1),
-        (404, 232, 3, T["pink2"], 1.7, 3.6), (806, 262, 3, T["cyan2"], 2.6, 4.1),
+        (790, 160, 4, T["pink2"], 0.0, 3.4), (470, 130, 3, T["cyan2"], 1.2, 2.9),
+        (356, 66, 4, T["cyan2"], 2.2, 3.8), (632, 166, 3, T["yellow"], 0.6, 3.1),
+        (424, 236, 3, T["pink2"], 1.7, 3.6), (800, 266, 3, T["cyan2"], 2.6, 4.1),
     ):
         b.append(sparkle(sx_, sy_, u_, col, d, dur))
-    write("hero", T, doc(W, H, "".join(b), "".join(css), "Ritul Arya, software engineer", HERO_DESC))
+    write("hero", T, doc(W, H, "".join(b), "".join(css), "Ritul Arya, Research and Development", HERO_DESC))
 
 
 def build_hero_mobile(T):
     """Portrait hero for narrow screens (served via a max-width <source>)."""
-    W, H = 400, 452
-    wx, wy, ww, wh, t = 4, 4, 386, 440, 3
+    W, H = 400, 482
+    wx, wy, ww, wh, t = 4, 4, 386, 470, 3
     ix, iy = wx + t, wy + t + 26 + t
     iw, ih = ww - 2 * t, wh - 2 * t - 26 - t
     css = [SPARKLE_CSS, BOIL_CSS]
     b = [window(wx, wy, ww, wh, T, "RITUL.OS", shadow=6)]
-    b.append(sky_and_floor(T, ix, iy, iw, ih, 330, 200, 0))
-    b.append(name_block(T, 28, 82, 9, css))
-    b.append(text(30, 262, "software engineer · RDMA · illustrator", 14, T["pink2"], family=MONO))
-    u, base = 4, 422
-    for fn in (lambda: computer(T, 34, base, u), lambda: cat_on_books(T, 196, base, u)):
+    b.append(sky_and_floor(T, ix, iy, iw, ih, 372, 200, 0))
+    b.append(name_block(T, 28, 82, 8, 18, css))
+    b.append(descriptor_block(T, 28, 232))
+    u, base = 4, 460
+    for fn in (lambda: computer(T, 34, base, u), lambda: cat_on_books(T, 206, base, u)):
         svg, c = fn()
         b.append(svg)
         css.append(c)
     for (sx_, sy_, u_, col, d, dur) in (
-        (350, 70, 4, T["cyan2"], 2.2, 3.8), (360, 300, 3, T["pink2"], 0.0, 3.4),
-        (168, 290, 3, T["yellow"], 0.6, 3.1), (330, 190, 3, T["pink2"], 1.7, 3.6),
+        (350, 74, 4, T["cyan2"], 2.2, 3.8), (366, 330, 3, T["pink2"], 0.0, 3.4),
+        (176, 326, 3, T["yellow"], 0.6, 3.1), (330, 170, 3, T["pink2"], 1.7, 3.6),
     ):
         b.append(sparkle(sx_, sy_, u_, col, d, dur))
-    write("hero-mobile", T, doc(W, H, "".join(b), "".join(css), "Ritul Arya, software engineer", HERO_DESC))
+    write("hero-mobile", T, doc(W, H, "".join(b), "".join(css), "Ritul Arya, Research and Development", HERO_DESC))
 
 
 # ==========================================================================
-# SECTION LABELS
+# EXPERIENCE + STACK: two columns, each one image with its own heading
 # ==========================================================================
-def build_label(T, slug, num, title, icon):
-    s = 3
+COL_W = 400
+EXP_BOX_H = 176
+COL_H = 84 + EXP_BOX_H * 2 + 22 + 14
+
+
+def col_label(T, num, title, x0=8, y0=16):
+    """Left-aligned section heading: number badge, pixel title, ink marks."""
+    s, badge = 3, 40
     tw = pf.width(title, s)
-    badge = 40
-    total = badge + 16 + tw + 44
-    W, H = max(420, total + 40), 72
-    x0 = (W - total) / 2
-    b = []
-    b.append(rect(x0 + 4, 18 + 4, badge, badge, T["shadow"], ' opacity="0.8"' if T["name"] == "light" else ' opacity="0.5"'))
-    b.append(box(x0, 18, badge, badge, T["bar"], T["line"], 3))
-    b.append(ptext(num, x0 + badge / 2, 18 + (badge - 14) / 2, 2, T["bartext"], anchor="middle"))
+    b = [rect(x0 + 4, y0 + 4, badge, badge, T["shadow"], ' opacity="0.8"' if T["name"] == "light" else ' opacity="0.5"'),
+         box(x0, y0, badge, badge, T["bar"], T["line"], 3),
+         ptext(num, x0 + badge / 2, y0 + (badge - 14) / 2, 2, T["bartext"], anchor="middle")]
     tx = x0 + badge + 16
-    b.append(ptext(title, tx, 22, s, T["text"]))
-    b.append(squiggle(tx, 54, tw, T["pink2"]))
-    b.append(hand_marks(tx + tw + 14, 24, T["cyan2"], rot=8, scale=0.82))
-    b.append(sparkle(x0 - 16, 30, 3, T["yellow"], 0.4 * len(title) % 3, 3.6, big=3))
-    svg = doc(W, H, "".join(b), SPARKLE_CSS + BOIL_CSS, title.title())
-    write(f"label-{slug}", T, svg)
+    b.append(ptext(title, tx, y0 + 4, s, T["text"]))
+    b.append(squiggle(tx, y0 + 36, tw, T["pink2"]))
+    b.append(hand_marks(tx + tw + 14, y0 + 6, T["cyan2"], rot=8, scale=0.82))
+    b.append(sparkle(tx + tw + 62, y0 + 20, 3, T["yellow"], 0.4 * len(title) % 3, 3.6, big=3))
+    return "".join(b)
 
 
-# ==========================================================================
-# EXPERIENCE CARDS
-# ==========================================================================
-CARD_W = 400
+DIAMOND = [".x.", "xxx", ".x."]
 
 
-def build_experience(T, e):
-    W, H = CARD_W, 252
-    b = [window(4, 4, W - 14, H - 14, T, e["bar"])]
-    x = 22
-    b.append(icon_tile(x, 46, e["icon"], T, 52, 3))
-    b.append(text(x + 66, 66, e["role"], 18, T["text"], weight=700))
-    b.append(text(x + 66, 88, e["org"], 13.5, T["muted"]))
-    # dates
-    c, w = chip(x, 110, e["when"], T, fill=T["card"])
-    b.append(c)
-    yy = 158
-    for ln in e["lines"]:
-        b.append(text(x, yy, ln, 14.5, T["text"]))
-        yy += 21
-    yy += 8
-    for mark, label in e["points"]:
-        if mark == "★":
-            b.append(sparkle(x + 9, yy - 5, 2.5, T["pink2"], 0.5, 3.3, big=3))
-        elif mark == "✓":
-            b.append(ptext("✓", x + 3, yy - 11, 2, T["cyan2"]))
-        else:
-            b.append(ptext(mark, x, yy - 11, 2, T["pink2"]))
-        b.append(text(x + 62, yy, label, 13.5, T["muted"]))
-        yy += 22
-    if e["points"] and e["points"][0][0] == "65+":
-        b.append(hand_circle(x + 18, yy - 2 * 22 - 4, 28, 13, T["cyan2"]))
-    svg = doc(W, H, "".join(b), SPARKLE_CSS, f'{e["role"]} at {e["org"]}',
-              " ".join(e["lines"]))
-    write(e["file"], T, svg)
+def bullet(x, y, color, u=2):
+    cells = "".join(f"M{f(x + c * u)} {f(y + r * u)}h{f(u)}v{f(u)}h-{f(u)}z"
+                    for r, row in enumerate(DIAMOND) for c, ch in enumerate(row) if ch == "x")
+    return f'<path fill="{color}" d="{cells}"/>'
 
 
-# ==========================================================================
-# STACK: RoCEv2 packet anatomy + toolbox
-# ==========================================================================
-def build_packet(T):
-    W, H = CARD_W, 372
-    b = [window(4, 4, W - 14, H - 14, T, "ROCEV2.PCAP")]
-    x, w = 22, W - 14 - 36 - 22
-    b.append(text(x, 62, "anatomy of a RoCEv2 packet", 14, T["muted"], family=MONO))
-    layers = [
-        ("ETH", "Ethernet", "dst · src · type", "l_eth"),
-        ("IP", "IPv4 / IPv6", "proto 17", "l_ip"),
-        ("UDP", "UDP", "dport 4791", "l_udp"),
-        ("BTH", "IB transport", "opcode · QPN · PSN", "l_bth"),
-        ("DATA", "RDMA payload", "send · write · read", "l_data"),
-        ("ICRC", "invariant CRC", "4 bytes", "l_icrc"),
-    ]
-    y0, rh, gap = 78, 36, 6
-    for i, (tag, name, det, key) in enumerate(layers):
-        yy = y0 + i * (rh + gap)
-        b.append(box(x, yy, w, rh, T[key], T["line"], 2))
-        b.append(rect(x + 2, yy + 2, 58, rh - 4, T["card"]))
-        b.append(rect(x + 60, yy + 2, 2, rh - 4, T["line"]))
-        b.append(ptext(tag, x + 31, yy + (rh - 14) / 2, 2, T["text"], anchor="middle"))
-        b.append(text(x + 74, yy + 23, name, 14, T["text"], weight=600))
-        b.append(text(x + w - 12, yy + 23, det, 12, T["muted"], family=MONO, anchor="end"))
-        b.append(f'<rect class="sel sel{i}" x="{x + 2}" y="{yy + 2}" width="{w - 4}" height="{rh - 4}" '
-                 f'fill="{T["cyan"]}" opacity="0"/>')
-    # cursor walks down the stack and lingers on BTH
-    css = [SPARKLE_CSS]
-    dur = 9
-    stops = [(0, 0, 10), (1, 10, 20), (2, 20, 30), (3, 30, 72), (4, 72, 82), (5, 82, 92)]
-    kf = []
-    for i, a, bb in stops:
-        yy = y0 + i * (rh + gap) + 12
-        kf.append(f"{a}%{{transform:translate(0px,{yy}px)}}")
-        css.append(f".sel{i}{{animation:sel{i} {dur}s step-end infinite}}"
-                   f"@keyframes sel{i}{{0%{{opacity:0}}{a}%{{opacity:.28}}{bb}%{{opacity:0}}100%{{opacity:0}}}}")
-    kf.append(f"92%{{transform:translate(0px,{y0 + 3 * (rh + gap) + 12}px)}}")
-    css.append(f".cursor{{transform:translate(0px,{y0 + 3 * (rh + gap) + 12}px);"
-               f"animation:walk {dur}s step-end infinite}}@keyframes walk{{{''.join(kf)}}}")
-    b.append(f'<g class="cursor">{pixels(S.CURSOR, {"k": "#262A56", "w": "#FFFFFF"}, x + w - 8, 0, 2.5)}</g>')
-    # "my tests live here" note on BTH
-    by = y0 + 3 * (rh + gap)
-    b.append(hand_circle(x + 31, by + rh / 2, 30, 15, T["pink2"]))
-    b.append(sparkle(x + w - 4, by + 1, 2.5, T["pink2"], 0.3, 3.0, big=3))
-    yy = y0 + 6 * (rh + gap) + 14
-    b.append(text(x, yy, "↑ the BTH layer is where my tests live", 12.5, T["muted"], family=MONO))
-    svg = doc(W, H, "".join(b), "".join(css), "Anatomy of a RoCEv2 packet",
-              "Ethernet, IP, UDP port 4791, InfiniBand base transport header, RDMA payload, invariant CRC.")
-    write("stack-packet", T, svg)
+def build_experience_column(T):
+    W, H = COL_W, COL_H
+    b = [col_label(T, "01", "EXPERIENCE")]
+    y = 84
+    for i, e in enumerate(CONTENT["experience"]):
+        b.append(window(4, y, W - 14, EXP_BOX_H, T, e["bar"], bar="bar" if i == 0 else "bar2"))
+        x = 24
+        b.append(text(x, y + 60, e["role"], 17, T["text"], weight=700))
+        b.append(bullet(x + 1, y + 74, T["pink2"]))
+        b.append(text(x + 16, y + 83, e["org"], 13.5, T["muted"]))
+        b.append(bullet(x + 1, y + 94, T["cyan2"]))
+        b.append(text(x + 16, y + 103, e["when"], 13.5, T["muted"]))
+        b.append(rect(x, y + 115, W - 14 - 40, 2, T["line"], ' opacity="0.18"'))
+        for j, ln in enumerate(e["lines"]):
+            b.append(text(x, y + 138 + j * 20, ln, 14, T["text"]))
+        y += EXP_BOX_H + 22
+    b.append(sparkle(W - 40, 84 + 62, 3, T["pink2"], 0.8, 3.3, big=3))
+    b.append(sparkle(W - 52, 84 + EXP_BOX_H + 22 + 64, 2, T["cyan2"], 1.9, 3.0, big=3))
+    desc = " ".join(f'{e["role"]}, {e["org"]}, {e["when"]}. {" ".join(e["lines"])}'
+                    for e in CONTENT["experience"])
+    write("col-experience", T, doc(W, H, "".join(b), SPARKLE_CSS + BOIL_CSS, "Experience", desc))
 
 
-def build_toolbox(T):
-    W, H = CARD_W, 372
-    b = [window(4, 4, W - 14, H - 14, T, "TOOLBOX/")]
+def build_stack_column(T):
+    W, H = COL_W, COL_H
+    b = [col_label(T, "02", "STACK")]
+    wy = 84
+    wh = H - wy - 14
+    b.append(window(4, wy, W - 14, wh, T, "TOOLBOX/"))
     x = 22
     groups = [
         ("I WRITE", [("c", "C"), ("bash", "bash")], "ON", [("linux", "linux"), ("docker", "docker")]),
@@ -679,7 +588,7 @@ def build_toolbox(T):
         ("I SHIP WITH", [("git", "git"), ("make", "make"), ("jira", "jira")], None, None),
     ]
     cell = 70
-    yy = 52
+    yy = wy + 50
     for label, items, label2, items2 in groups:
         b.append(ptext(label, x, yy, 2, T["pink2"]))
         if label2:
@@ -689,94 +598,18 @@ def build_toolbox(T):
             cx = x + i * cell
             b.append(icon_tile(cx + 7, ty, ic, T, 48, 3))
             b.append(text(cx + 31, ty + 66, cap, 11.5, T["muted"], family=MONO, anchor="middle"))
-        if items2:
-            for i, (ic, cap) in enumerate(items2):
-                cx = x + cell * 2 + 34 + i * cell
-                b.append(icon_tile(cx + 7, ty, ic, T, 48, 3))
-                b.append(text(cx + 31, ty + 66, cap, 11.5, T["muted"], family=MONO, anchor="middle"))
-        yy += 104
-    # a dotted divider between first-row groups, hand-drawn
-    b.append(f'<path d="M{x + cell * 2 + 18} 56 Q{x + cell * 2 + 15} 100 {x + cell * 2 + 19} 140" '
+        for i, (ic, cap) in enumerate(items2 or []):
+            cx = x + cell * 2 + 34 + i * cell
+            b.append(icon_tile(cx + 7, ty, ic, T, 48, 3))
+            b.append(text(cx + 31, ty + 66, cap, 11.5, T["muted"], family=MONO, anchor="middle"))
+        yy += 112
+    b.append(f'<path d="M{x + cell * 2 + 18} {wy + 54} Q{x + cell * 2 + 15} {wy + 98} {x + cell * 2 + 19} {wy + 138}" '
              f'stroke="{T["line"]}" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round" fill="none" opacity="0.6"/>')
-    b.append(sparkle(W - 42, 360 - 52, 3, T["yellow"], 1.1, 3.5, big=3))
-    b.append(sparkle(W - 70, 360 - 30, 2, T["cyan2"], 2.0, 3.0, big=3))
-    svg = doc(W, H, "".join(b), SPARKLE_CSS, "Toolbox",
-              "Writes C and Bash on Linux and Docker; debugs with gdb, Wireshark, tcpdump, "
-              "IxANVL and pytest; ships with git, make and Jira.")
-    write("stack-toolbox", T, svg)
-
-
-# ==========================================================================
-# PROJECT CARDS
-# ==========================================================================
-def build_project(T, p):
-    W, H = CARD_W, 268
-    b = [window(4, 4, W - 14, H - 14, T, p["bar"], bar="bar2")]
-    x = 22
-    b.append(icon_tile(x, 46, p["icon"], T, 52, 3))
-    b.append(text(x + 66, 66, p["name"], 18, T["text"], weight=700))
-    b.append(text(x + 66, 88, p["kind"], 12.5, T["muted"], family=MONO))
-    yy = 128
-    for ln in p["lines"]:
-        b.append(text(x, yy, ln, 14.5, T["text"]))
-        yy += 21
-    cx = x
-    for tag in p["tags"]:
-        c, w = chip(cx, yy - 4, tag, T, fill=T["card2"])
-        b.append(c)
-        cx += w + 8
-    b.append(text(x, yy + 54, "✦ " + p["note"], 12, T["muted"], family=MONO))
-    b.append(sparkle(W - 40, 70, 3, T["pink2"], 0.8, 3.3, big=3))
-    svg = doc(W, H, "".join(b), SPARKLE_CSS, p["name"], " ".join(p["lines"]))
-    write(p["file"], T, svg)
-
-
-# ==========================================================================
-# BACKSTORY: education + off the clock
-# ==========================================================================
-def build_education(T):
-    W, H = CARD_W, 252
-    b = [window(4, 4, W - 14, H - 14, T, "EDUCATION")]
-    x = 22
-    b.append(icon_tile(x, 46, "cap", T, 52, 3))
-    b.append(text(x + 66, 66, "B.Tech, Computer Science", 18, T["text"], weight=700))
-    b.append(text(x + 66, 88, "Sikkim Manipal Institute", 13.5, T["muted"]))
-    b.append(text(x + 66, 106, "of Technology", 13.5, T["muted"]))
-    c, w = chip(x, 120, "2021 → 2025", T, fill=T["card"])
-    b.append(c)
-    # pixel Himalaya along the bottom of the window
-    mx, my, u = 7, H - 14 - 3 - 11 * 3 + 4, 3
-    pal = {"k": T["line"], "w": T["mtnsnow"], "m": T["mtn"]}
-    m = [r * 2 for r in S.MOUNTAINS]
-    clip = f'<clipPath id="mc"><rect x="7" y="0" width="{W - 14 - 6}" height="{H - 14 - 3 + 4}"/></clipPath>'
-    b.append(clip + f'<g clip-path="url(#mc)">' + pixels(m, pal, mx, my, u) + "</g>")
-    b.append(sparkle(W - 60, 140, 3, T["yellow"], 0.2, 3.9, big=3))
-    b.append(sparkle(W - 120, 168, 2, T["cyan2"], 1.4, 3.1, big=3))
-    svg = doc(W, H, "".join(b), SPARKLE_CSS, "Education",
-              "B.Tech in Computer Science, Sikkim Manipal Institute of Technology, 2021 to 2025.")
-    write("edu", T, svg)
-
-
-def build_offclock(T):
-    W, H = CARD_W, 252
-    b = [window(4, 4, W - 14, H - 14, T, "OFF THE CLOCK", bar="bar2")]
-    x = 22
-    items = [
-        ("pencil", "I draw, for hire", ["book covers, and every illustration", "in a children's book"]),
-        ("heart", "Winter drives", ["collecting & handing out warm", "clothes, with my family"]),
-    ]
-    yy = 46
-    for ic, head, lines in items:
-        b.append(icon_tile(x, yy, ic, T, 52, 3))
-        b.append(text(x + 66, yy + 18, head, 16, T["text"], weight=700))
-        for i, ln in enumerate(lines):
-            b.append(text(x + 66, yy + 38 + i * 18, ln, 13.5, T["muted"]))
-        yy += 90
-    b.append(sparkle(W - 44, 60, 3, T["pink2"], 1.0, 3.4, big=3))
-    svg = doc(W, H, "".join(b), SPARKLE_CSS + BOIL_CSS, "Off the clock",
-              "Illustrator taking commissions: book covers and a children's book. "
-              "Winter clothing drives with family.")
-    write("offclock", T, svg)
+    b.append(sparkle(W - 46, H - 70, 3, T["yellow"], 1.1, 3.5, big=3))
+    b.append(sparkle(W - 74, H - 46, 2, T["cyan2"], 2.0, 3.0, big=3))
+    write("col-stack", T, doc(W, H, "".join(b), SPARKLE_CSS + BOIL_CSS, "Stack",
+                              "Toolbox. I write C and Bash, on Linux and Docker. I debug with gdb, Wireshark, "
+                              "tcpdump, IxANVL and pytest. I ship with git, make and Jira."))
 
 
 # ==========================================================================
@@ -785,26 +618,27 @@ def build_offclock(T):
 def build_quote(T, mobile=False):
     import textwrap
     if mobile:
-        W, wrap, size, lead, u, qu = 400, 27, 19, 28, 3, 4
+        W, wrap, size, lead, u, qu = 400, 28, 18, 26, 3, 4
+        wx, ww = 4, 386
     else:
-        W, wrap, size, lead, u, qu = 840, 46, 24, 34, 4, 6
+        W, wrap, size, lead, u, qu = 840, 50, 21, 30, 4, 5
+        wx, ww = 46, 744
     lines = textwrap.wrap(CONTENT["quote"], wrap)
     wy = 16 * u
-    body_h = 26 + 40 + len(lines) * lead + 30 + 34
+    body_h = 26 + 34 + len(lines) * lead + 26 + 30
     H = wy + body_h + 12
-    wx, ww = (6, 822) if not mobile else (4, 386)
     b = [window(wx, wy, ww, body_h, T, "QUOTE.TXT", bar="bar2", shadow=6)]
     qp = {"k": T["pink2"]}
-    b.append(pixels([r[::-1] for r in S.QUOTE_MARK[::-1]], qp, wx + 22 + (16 if not mobile else 0), wy + 46, qu))
-    b.append(pixels(S.QUOTE_MARK, qp, wx + ww - 22 - 7 * qu - (16 if not mobile else 0), wy + body_h - 26 - 5 * qu, qu))
+    b.append(pixels([r[::-1] for r in S.QUOTE_MARK[::-1]], qp, wx + 24, wy + 44, qu))
+    b.append(pixels(S.QUOTE_MARK, qp, wx + ww - 24 - 7 * qu, wy + body_h - 22 - 5 * qu, qu))
     cx = wx + ww / 2
-    cy = wy + 26 + 40 + size * 0.75
+    cy = wy + 26 + 34 + size * 0.75
     for i, ln in enumerate(lines):
         b.append(text(cx, cy + i * lead, ln, size, T["text"], family=SERIF, italic=True, anchor="middle"))
-    b.append(text(cx, cy + len(lines) * lead + 8, CONTENT["quote_by"], 13 if mobile else 14,
+    b.append(text(cx, cy + len(lines) * lead + 6, CONTENT["quote_by"], 12.5 if mobile else 13,
                   T["muted"], family=MONO, anchor="middle"))
     # the cat, loafing on the window, tail hanging over the edge
-    lx = wx + ww - 34 * u - (90 if mobile else 140)
+    lx = wx + ww - 34 * u - (90 if mobile else 130)
     ly = wy - 14 * u + 1
     b.append(pixels(S.CAT_LOAF, CAT, lx, ly, u))
     ox, oy = S.TAIL_HANG_ORIGIN
@@ -819,8 +653,8 @@ def build_quote(T, mobile=False):
     css.append(".zz{animation:zz 2.4s steps(4) infinite}"
                "@keyframes zz{0%{opacity:0;transform:translate(0,4px)}25%{opacity:1}"
                "100%{opacity:0;transform:translate(-6px,-14px)}}")
-    spark = (((110, 40, 3, T["yellow"], 0.2, 3.7), (300, 28, 2, T["cyan2"], 1.3, 3.0),
-              (790, 34, 3, T["pink2"], 2.0, 3.4)) if not mobile else
+    spark = (((140, 40, 3, T["yellow"], 0.2, 3.7), (320, 26, 2, T["cyan2"], 1.3, 3.0),
+              (770, 30, 3, T["pink2"], 2.0, 3.4)) if not mobile else
              ((40, 30, 3, T["yellow"], 0.2, 3.7), (140, 20, 2, T["cyan2"], 1.3, 3.0)))
     for (sx_, sy_, u_, col, d, dur) in spark:
         b.append(sparkle(sx_, sy_, u_, col, d, dur, big=3 if u_ < 3 else 4))
@@ -830,95 +664,99 @@ def build_quote(T, mobile=False):
 
 
 # ==========================================================================
-# FOOTER, BUTTONS, PET
+# FOOTER, BUTTON, PET
 # ==========================================================================
 def build_footer(T, mobile=False):
-    W, H = (400, 196) if mobile else (840, 150)
+    W, H = (400, 176) if mobile else (840, 132)
     b = []
     css = [SPARKLE_CSS]
-    cy = H - 32
-    b.append(f'<path d="M0 {cy} H{W}" stroke="{T["line"]}" stroke-width="4" opacity="0.85"/>')
-    n = 3 if mobile else 5
-    span = W + 60
-    for i, col in enumerate((T["pink"], T["cyan"], T["yellow"], T["pink"], T["cyan"])[:n]):
-        b.append(f'<g class="pk" style="animation-delay:-{i * 11 / n:.2f}s">'
-                 f'{box(-30, cy - 8, 22, 16, col, T["line"], 2)}{rect(-24, cy - 4, 10, 2, T["line"])}</g>')
-    css.append(f".pk{{animation:pk {11 if not mobile else 7}s steps({span // 8}) infinite}}"
-               f"@keyframes pk{{from{{transform:translateX(0)}}to{{transform:translateX({span}px)}}}}")
+    cy = H - 22
+    # a simple separator the cushion rests on
+    b.append(rect(0, cy, W, 2, T["line"], ' opacity="0.45"'))
     u = 3 if mobile else 4
-    px = 24 if mobile else 120
-    py = cy - 12
-    b.append(box(px - 10, py - 8, 28 * u + 20, 16, T["pink"], T["line"], 3))
-    sx, sy = px, py - 13 * u + 6
+    px = 26 if mobile else 120
+    py = cy - 14
+    b.append(box(px - 10, py, 28 * u + 20, 14, T["pink"], T["line"], 2))
+    sx, sy = px, py - 13 * u + 4
     b.append(pixels(S.CAT_SLEEP, CAT, sx, sy, u))
-    for (zx, zy, d, s) in ((sx + 20, sy - 14, 0, 2), (sx + 4, sy - 34, 0.8, 2.5), (sx - 10, sy - 56, 1.6, 3)):
+    for (zx, zy, d, s) in ((sx + 20, sy - 14, 0, 2), (sx + 4, sy - 32, 0.8, 2.5), (sx - 10, sy - 52, 1.6, 3)):
         b.append(f'<g class="zz" style="animation-delay:-{d}s">{ptext("Z", zx, zy, s, T["cyan2"])}</g>')
     css.append(".zz{animation:zz 2.4s steps(4) infinite}"
                "@keyframes zz{0%{opacity:0;transform:translate(0,6px)}30%{opacity:1}"
                "100%{opacity:0;transform:translate(-6px,-12px)}}")
+    s = 2.5
     if mobile:
         tx = 150
-        lines = ["THANKS FOR", "STOPPING BY"]
-        for i, ln in enumerate(lines):
-            b.append(ptext(ln, tx, 28 + i * 32, 3, T["text"]))
-        tw = pf.width("STOPPING BY", 3)
-        b.append(squiggle(tx, 28 + 32 + 30, tw, T["pink2"]))
-        b.append(text(tx, 118, "packet is on night shift.", 12, T["muted"], family=MONO))
-        b.append(sparkle(tx + tw + 18, 26, 3, T["pink2"], 1.6, 3.2))
+        for i, ln in enumerate(("THANKS FOR", "STOPPING BY!")):
+            b.append(ptext(ln, tx, 30 + i * 28, s, T["text"]))
+        tw = pf.width("STOPPING BY!", s)
+        b.append(squiggle(tx, 30 + 28 + 26, tw, T["pink2"], 2.6))
+        b.append(text(tx, 108, "packet cat is on night shift.", 11.5, T["muted"], family=MONO))
+        b.append(sparkle(tx + tw + 16, 28, 3, T["pink2"], 1.6, 3.2, big=3))
     else:
         tx = 330
-        tw = pf.width("THANKS FOR STOPPING BY", 3)
-        b.append(ptext("THANKS FOR STOPPING BY", tx, 46, 3, T["text"]))
-        b.append(squiggle(tx, 78, tw, T["pink2"]))
-        b.append(text(tx, 100, "packet the cat is on night shift. be quiet.", 13, T["muted"], family=MONO))
-        b.append(sparkle(tx - 26, 50, 3, T["yellow"], 0.4, 3.6))
-        b.append(sparkle(tx + tw + 30, 40, 3, T["pink2"], 1.6, 3.2))
-    svg = doc(W, H, "".join(b), "".join(css), "Thanks for stopping by",
-              "Packet the pixel cat asleep on a cushion while packets travel along a cable.")
+        msg = "THANKS FOR STOPPING BY!"
+        tw = pf.width(msg, s)
+        b.append(ptext(msg, tx, 34, s, T["text"]))
+        b.append(squiggle(tx, 62, tw, T["pink2"], 2.6))
+        b.append(text(tx, 84, "packet cat is on night shift.", 12, T["muted"], family=MONO))
+        b.append(sparkle(tx - 22, 40, 3, T["yellow"], 0.4, 3.6, big=3))
+        b.append(sparkle(tx + tw + 26, 30, 3, T["pink2"], 1.6, 3.2, big=3))
+    svg = doc(W, H, "".join(b), "".join(css), "Thanks for stopping by!",
+              "Packet the pixel cat asleep on a cushion. Packet cat is on night shift.")
     write("footer-mobile" if mobile else "footer", T, svg)
 
 
-def build_button(T, slug, label, icon=None, fill="bar"):
-    s = 2
+def build_button(T, slug, label, fill="bar"):
+    s = 1.5
     tw = pf.width(label, s)
-    iw = 26 if icon else 0
-    W, H = tw + iw + 40 + 6, 46
-    b = [rect(6, 6, W - 6, H - 6, T["shadow"], ' opacity="0.9"' if T["name"] == "light" else ' opacity="0.55"'),
-         box(0, 0, W - 6, H - 6, T[fill], T["line"], 3)]
-    x = 17
-    if icon:
-        b.append(pixels(S.HEART if icon == "heart" else S.ICONS[icon], {"k": T["bartext"], "p": T["card"], "w": T["card"]},
-                        x, (H - 6 - 6 * 3) / 2, 3))
-        x += iw
-    b.append(ptext(label, x, (H - 6 - 14) / 2, s, T["bartext"]))
-    svg = doc(W, H, "".join(b), "", label.title())
-    write(f"btn-{slug}", T, svg)
+    W, H = tw + 28 + 5, 34
+    b = [rect(5, 5, W - 5, H - 5, T["shadow"], ' opacity="0.9"' if T["name"] == "light" else ' opacity="0.55"'),
+         box(0, 0, W - 5, H - 5, T[fill], T["line"], 2),
+         ptext(label, 14, (H - 5 - 7 * s) / 2, s, T["bartext"])]
+    write(f"btn-{slug}", T, doc(W, H, "".join(b), "", label.title()))
 
 
-def build_pet(T):
-    W, H = 420, 210
-    b = [window(4, 4, W - 14, H - 14, T, "PURR.EXE")]
-    u = 5
-    cx, cy = 40, H - 14 - 3 - 23 * u - 6
+def pet_frame(T, title, bar):
+    W, H = 340, 172
+    return W, H, [window(4, 4, W - 13, H - 13, T, title, bar=bar, shadow=5)]
+
+
+def build_pet_idle(T):
+    """Default: Packet looks straight at you. Neutral, no hearts. (<summary>)"""
+    W, H, b = pet_frame(T, "PACKET.EXE", "bar2")
+    u = 4
+    cx, cy = 30, H - 13 - 3 - 23 * u - 8
+    b.append(pixels(S.CAT_SIT, CAT, cx, cy, u))
+    tx, ty = S.TAIL_ORIGIN
+    b.append(pixels(S.TAIL_UP, CAT, cx + tx * u, cy + ty * u, u, cls="tA"))
+    b.append(pixels(S.TAIL_RIGHT, CAT, cx + tx * u, cy + ty * u, u, cls="tB"))
+    css = [frames_css("tA", [(0, 70), (85, 100)], 6, True), frames_css("tB", [(70, 85)], 6, False)]
+    b.append(ptext("PET ME?", 172, 70, 2.5, T["text"]))
+    b.append(text(172, 108, "click Packet ▸", 12, T["muted"], family=MONO))
+    b.append(sparkle(300, 58, 2, T["cyan2"], 0.6, 3.4, big=3))
+    write("pet-idle", T, doc(W, H, "".join(b), "".join(css) + SPARKLE_CSS, "Pet Packet",
+                             "Packet the cat sits looking straight at you. Click to pet."))
+
+
+def build_pet_happy(T):
+    """After the click: eyes closed, hearts all around. (<details> body)"""
+    W, H, b = pet_frame(T, "PURR.EXE", "bar")
+    u = 4
+    cx, cy = 30, H - 13 - 3 - 23 * u - 8
     b.append(pixels(S.CAT_SIT, CAT, cx, cy, u, overlays=S.EYES_HAPPY,
                     extra=(S.TAIL_RIGHT, S.TAIL_ORIGIN)))
-    css = []
-    for i, (hx, d) in enumerate(((cx + 30, 0), (cx + 80, 0.9), (cx + 55, 1.8))):
-        b.append(f'<g class="ht" style="animation-delay:-{d}s">'
-                 f'{pixels(S.HEART, {"k": "#262A56", "p": "#FF8DBF", "w": "#FFFFFF"}, hx, cy - 4, 3)}</g>')
-    css.append(".ht{animation:ht 2.7s steps(9) infinite}"
-               "@keyframes ht{0%{opacity:0;transform:translate(0,10px)}20%{opacity:1}"
-               "80%{opacity:1}100%{opacity:0;transform:translate(0,-34px)}}")
-    # speech bubble
-    bx, by, bw, bh = 196, 64, 186, 78
-    b.append(box(bx, by, bw, bh, T["card2"], T["line"], 3))
-    b.append(pixels(["....kc", "...kcc", "..kccc", ".kkkkc"],
-                    {"k": T["line"], "c": T["card2"]}, bx - 15, by + bh - 30, 3))
-    b.append(ptext("PRRRR...", bx + 18, by + 18, 2.5, T["text"]))
-    b.append(ptext("ACK ♥", bx + 18, by + 46, 2.5, T["pink2"]))
-    svg = doc(W, H, "".join(b), "".join(css), "Packet the cat, purring",
-              "The pixel cat with happy closed eyes and little hearts floating up. It says: prrrr... ACK.")
-    write("pet", T, svg)
+    css = [".ht{animation:ht 2.6s steps(8) infinite;opacity:0}"
+           "@keyframes ht{0%{opacity:0;transform:translate(0,8px)}20%{opacity:1}"
+           "75%{opacity:1}100%{opacity:0;transform:translate(0,-22px)}}"]
+    hp = {"k": "#262A56", "p": "#FF9CC8", "w": "#FFFFFF"}
+    for (hx, hy, d) in ((cx - 8, cy + 24, 0), (cx + 70, cy + 6, 0.65), (cx + 32, cy - 10, 1.3),
+                        (cx + 94, cy + 44, 1.95)):
+        b.append(f'<g class="ht" style="animation-delay:-{d}s">{pixels(S.HEART, hp, hx, hy, 3)}</g>')
+    b.append(ptext("PRRRR...", 172, 70, 2.5, T["text"]))
+    b.append(ptext("♥ ACK ♥", 172, 100, 2.5, T["pink2"]))
+    write("pet-happy", T, doc(W, H, "".join(b), "".join(css), "Packet purrs",
+                              "Packet closes its eyes and purrs, with hearts floating around."))
 
 
 # ==========================================================================
@@ -975,28 +813,22 @@ def build_avatar_png():
 # ==========================================================================
 def main():
     os.makedirs(ASSETS, exist_ok=True)
-    labels = [("experience", "01", "EXPERIENCE", "packet"), ("stack", "02", "STACK", "nic"),
-              ("projects", "03", "PROJECTS", "ixanvl"), ("backstory", "04", "BACKSTORY", "cap")]
+    # start clean, but keep the stats cards (they belong to repo_stats.py)
+    for name in os.listdir(ASSETS):
+        if name.endswith(".svg") and not name.startswith("stats"):
+            os.remove(os.path.join(ASSETS, name))
     for T in THEMES:
         build_hero(T)
         build_hero_mobile(T)
-        for slug, num, title, icon in labels:
-            build_label(T, slug, num, title, icon)
-        for e in CONTENT["experience"]:
-            build_experience(T, e)
-        build_packet(T)
-        build_toolbox(T)
-        for p in CONTENT["projects"]:
-            build_project(T, p)
-        build_education(T)
-        build_offclock(T)
+        build_experience_column(T)
+        build_stack_column(T)
         build_quote(T)
         build_quote(T, mobile=True)
+        build_button(T, "linkedin", "LINKEDIN ↗")
+        build_pet_idle(T)
+        build_pet_happy(T)
         build_footer(T)
         build_footer(T, mobile=True)
-        build_button(T, "linkedin", "LINKEDIN ↗")
-        build_button(T, "pet", "PET PACKET", icon="heart", fill="bar2")
-        build_pet(T)
     build_avatar_svg()
     if "--avatar" in sys.argv:
         build_avatar_png()
