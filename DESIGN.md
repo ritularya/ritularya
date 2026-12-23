@@ -17,60 +17,37 @@ on the footer line.
 
 ## Layout
 
-1. **Header:** the ritul.os window, with the name, *Research and
-   Development* and three descriptor chips.
+1. **Header:** the ritul.os window, with the name and four chips: Research
+   and Development, Software Engineer, RDMA Protocols, Illustrator.
 2. **Intro:** two short lines of real text.
 3. **Experience and Stack:** two columns. Each column is one 400px image with
    its own heading, so they sit side by side on desktop and stack on phones.
-4. **GitHub stats:** drawn from live data (see below).
-5. **Quote.**
-6. **LinkedIn**, then **Pet Packet**.
-7. **Footer:** the sleeping cat and the sign-off.
-
-## Pet Packet
-
-A README can't run scripts or CSS, so an image can't change when it's
-clicked. The interaction uses `<details>` instead. The visible `<summary>`
-is Packet looking straight at you. Clicking it opens a second panel just
-below, where Packet has closed eyes and hearts floating around. Clicking
-again closes it.
-
-## GitHub stats
-
-`.github/workflows/repo-stats.yml` runs `tools/repo_stats.py`:
-- on every push to `main`
-- daily
-- or by hand, from the Actions tab
-
-The script asks the GitHub API for your public repositories. Forks and this
-profile repo are not counted. For each language, it counts how many of those
-repositories use it. It redraws `assets/stats-*.svg` and commits only when
-the numbers change. Until the first run, the card says it's waiting.
-
-GitHub pauses scheduled workflows after 60 days with no activity in the
-repo. A push, or **Run workflow** in the Actions tab, starts it again.
+4. **Quote.**
+5. **LinkedIn** and **Portfolio** buttons, left-aligned.
+6. **Footer:** the sleeping cat and the sign-off.
 
 ## Palette
 
 Pink and blue are the main colours in both themes, with different
 treatments:
 - **Light:** soft pastels with navy ink, so the page doesn't look washed out.
-- **Dark:** the original neon look, lifted slightly lighter and softer.
+- **Dark:** the same pink and blue relationship, in soft, matched tones that
+  still stand out on the indigo background.
 
 The colours are set separately in `LIGHT` and `DARK` in `tools/build.py`, so
 a change to one theme doesn't affect the other.
 
 | role | light | dark |
 |---|---|---|
-| ink (lines, text) | `#262A56` | `#A3AAFF` lines / `#F5F0FF` text |
+| ink (lines, text) | `#262A56` | `#A9AEEE` lines / `#F5F0FF` text |
 | window | `#FFFBF5` cream | `#15183A` indigo |
-| pink (bars / accent) | `#F8CADF` / `#C2588C` | `#FF9DCB` / `#FFA9D2` |
-| blue (bars / accent) | `#C6E6F4` / `#4A92B6` | `#90E3F4` / `#9FEAF8` |
+| pink (bars / accent) | `#F8CADF` / `#C2588C` | `#EBA6C8` / `#F1B4D2` |
+| blue (bars / accent) | `#C6E6F4` / `#4A92B6` | `#A6D0EA` / `#AFD7EF` |
 | Packet | `#F29B4B` orange, `#D9722F` stripes | same |
 
 There are three typefaces:
-- An original 5×7 pixel font for titles and chips. It is drawn as SVG paths,
-  so no font has to load.
+- An original pixel font (capitals, lowercase and digits) for titles and
+  chips. It is drawn as SVG paths, so no font has to load.
 - The system sans-serif for body copy, and the system monospace for technical
   labels.
 - Georgia italic, only for the quote.
@@ -82,7 +59,7 @@ Each image has a `-light.svg` and a `-dark.svg`, chosen with
 their own backgrounds, so they still read if GitHub's theme and the OS theme
 disagree.
 
-The header, stats card, quote and footer also have a portrait `-mobile-`
+The header, quote and footer also have a portrait `-mobile-`
 version, used when the screen is 700px wide or less.
 
 ## Motion
@@ -95,13 +72,13 @@ service goes down.
 ## Editing
 
 ```bash
-python3 tools/build.py            # rebuild every SVG except the stats card (Python 3, no packages)
+python3 tools/build.py            # rebuild every SVG (Python 3, no packages)
 python3 tools/build.py --avatar   # also rebuild assets/avatar.png (needs Pillow)
 ```
 
 - **Quote:** set `CONTENT["quote"]` and `CONTENT["quote_by"]` near the top of
   `tools/build.py`. It is wrapped for you, on desktop and on mobile.
-- **Experience, designation and descriptors:** also in `CONTENT`.
+- **Experience and header chips:** also in `CONTENT`.
 - **Sprites and icons:** `tools/sprites.py`. Each one is a text grid, one
   character per pixel.
 - **Intro text:** written directly in `README.md`.

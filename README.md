@@ -1,7 +1,6 @@
 <!--
   Profile README for github.com/ritularya.
   Artwork in /assets is drawn by tools/build.py (light + dark versions of each image).
-  The GitHub stats card is redrawn from live data by .github/workflows/repo-stats.yml.
 -->
 
 <p align="center">
@@ -36,16 +35,6 @@
 
 <br>
 
-<!-- Drawn from live GitHub data by the repo-stats workflow. Don't edit by hand. -->
-<p align="center">
-  <picture>
-    <source media="(max-width: 700px) and (prefers-color-scheme: dark)" srcset="assets/stats-mobile-dark.svg">
-    <source media="(max-width: 700px)" srcset="assets/stats-mobile-light.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-    <img src="assets/stats-light.svg" width="100%" alt="Number of public GitHub repositories and the languages used across them.">
-  </picture>
-</p>
-
 <!-- QUOTE: change CONTENT["quote"] in tools/build.py, then run python3 tools/build.py -->
 <p align="center">
   <picture>
@@ -56,29 +45,16 @@
   </picture>
 </p>
 
-<p align="center">
-  <a href="https://www.linkedin.com/in/ritularya">
-  <picture>
+<p>
+  <a href="https://www.linkedin.com/in/ritularya"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg">
     <img src="assets/btn-linkedin-light.svg" height="34" alt="LinkedIn">
-  </picture>
-  </a>
+  </picture></a>
+  <a href="https://ritularya.github.io"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-dark.svg">
+    <img src="assets/btn-portfolio-light.svg" height="34" alt="Portfolio">
+  </picture></a>
 </p>
-
-<div align="center">
-<details>
-  <summary>
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/pet-idle-dark.svg">
-      <img src="assets/pet-idle-light.svg" width="340" alt="Packet the cat looks straight at you. Click to pet.">
-    </picture>
-  </summary>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/pet-happy-dark.svg">
-    <img src="assets/pet-happy-light.svg" width="340" alt="Packet closes its eyes and purrs, with hearts floating around.">
-  </picture>
-</details>
-</div>
 
 <p align="center">
   <picture>

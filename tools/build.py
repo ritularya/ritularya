@@ -24,8 +24,8 @@ CONTENT = {
     # Your quote. It is wrapped automatically (desktop and mobile versions).
     "quote": "Your favourite quote goes here: a line you keep coming back to.",
     "quote_by": "— someone wise",
-    "designation": "RESEARCH AND DEVELOPMENT",
-    "descriptors": (("SOFTWARE ENGINEER",), ("RDMA PROTOCOLS", "ILLUSTRATOR")),
+    "designation": "Research and Development",
+    "descriptors": ("Software Engineer", "RDMA Protocols", "Illustrator"),
     "experience": [
         {
             "bar": "NOW.LOG",
@@ -62,13 +62,13 @@ LIGHT = dict(
 )
 DARK = dict(
     name="dark",
-    card="#15183A", card2="#1E2250", line="#A3AAFF", text="#F5F0FF",
-    muted="#B3B8E2", pink="#FF97C7", pink2="#FFA9D2", cyan="#8EE5F5",
-    cyan2="#9FEAF8", yellow="#FFD77A", shadow="#FF97C7",
-    bar="#FF9DCB", bar2="#90E3F4", bartext="#14162E", btn="#FFE6F2",
-    skyA="#251C55", skyB="#0E2546", grid="#FF97C7", gridop="0.35",
-    name1="#FFF4E6", name2="#FF86BE", name3="#6DD6EE", screen="#0B0D24",
-    ico_c="#8EE5F5", ico_p="#FF97C7",
+    card="#15183A", card2="#1E2250", line="#A9AEEE", text="#F5F0FF",
+    muted="#B3B8E2", pink="#EBA6C8", pink2="#F1B4D2", cyan="#A6D0EA",
+    cyan2="#AFD7EF", yellow="#F3D088", shadow="#EBA6C8",
+    bar="#EBA6C8", bar2="#A6D0EA", bartext="#14162E", btn="#FBEAF2",
+    skyA="#241D50", skyB="#132646", grid="#EBA6C8", gridop="0.3",
+    name1="#FFF4E6", name2="#D98BB4", name3="#7DB3D6", screen="#0B0D24",
+    ico_c="#A6D0EA", ico_p="#EBA6C8",
 )
 THEMES = (LIGHT, DARK)
 
@@ -284,10 +284,16 @@ def window(x, y, w, h, T, title, bar="bar", shadow=6, t=3):
 
 
 def chip(x, y, label, T, fill=None, s=2, pad=7):
+    """Bordered pixel-text label. Mixed-case labels get room for descenders."""
     w = pf.width(label, s) + pad * 2
-    h = 7 * s + pad * 2 - 2
+    if label != label.upper():
+        h = 9 * s + pad + 4
+        ty = y + pad - 1
+    else:
+        h = 7 * s + pad * 2 - 2
+        ty = y + pad - 1
     return box(x, y, w, h, fill or T["card2"], T["line"], 2) + \
-        ptext(label, x + pad, y + pad - 1, s, T["text"]), w
+        ptext(label, x + pad, ty, s, T["text"]), w
 
 
 def icon_tile(x, y, name, T, size=48, u=3, fill=None):
@@ -451,17 +457,20 @@ def name_block(T, nx, ny, s, gap, css):
     return "".join(b)
 
 
-def descriptor_block(T, x, y):
-    """'RESEARCH AND DEVELOPMENT' plus the descriptor chips. Returns bottom y."""
-    b = [ptext(CONTENT["designation"], x, y, 2, T["text"])]
-    yy = y + 26
-    for labels in CONTENT["descriptors"]:
-        cx = x
-        for label in labels:
-            svg, w = chip(cx, yy, label, T, fill=T["card"])
-            b.append(svg)
-            cx += w + 10
-        yy += 34
+def descriptor_block(T, x, y, max_w):
+    """Designation chip, then the descriptor chips flowed into rows of max_w."""
+    s, gap = 1.5, 8
+    svg, w = chip(x, y, CONTENT["designation"], T, fill=T["card"], s=s, pad=6)
+    b = [svg]
+    row_h = 9 * s + 6 + 4 + 8
+    cx, cy = x, y + row_h
+    for label in CONTENT["descriptors"]:
+        w = pf.width(label, s) + 12
+        if cx > x and cx + w > x + max_w:
+            cx, cy = x, cy + row_h
+        svg, w = chip(cx, cy, label, T, fill=T["card"], s=s, pad=6)
+        b.append(svg)
+        cx += w + gap
     return "".join(b)
 
 
@@ -479,7 +488,7 @@ def build_hero(T):
     b = [window(wx, wy, ww, wh, T, "RITUL.OS  ~/HOME")]
     b.append(sky_and_floor(T, ix, iy, iw, ih, 244, 660, 470))
     b.append(name_block(T, 46, 86, 7, 20, css))
-    b.append(descriptor_block(T, 46, 228))
+    b.append(descriptor_block(T, 46, 232, 430))
     u, base = 4, 300
     for fn in (lambda: computer(T, 500, base, u), lambda: cat_on_books(T, 652, base, u),
                lambda: test_dialog(T, 590, 64)):
@@ -505,7 +514,7 @@ def build_hero_mobile(T):
     b = [window(wx, wy, ww, wh, T, "RITUL.OS", shadow=6)]
     b.append(sky_and_floor(T, ix, iy, iw, ih, 372, 200, 0))
     b.append(name_block(T, 28, 82, 8, 18, css))
-    b.append(descriptor_block(T, 28, 232))
+    b.append(descriptor_block(T, 28, 236, 336))
     u, base = 4, 460
     for fn in (lambda: computer(T, 34, base, u), lambda: cat_on_books(T, 206, base, u)):
         svg, c = fn()
@@ -664,7 +673,7 @@ def build_quote(T, mobile=False):
 
 
 # ==========================================================================
-# FOOTER, BUTTON, PET
+# FOOTER, BUTTONS
 # ==========================================================================
 def build_footer(T, mobile=False):
     W, H = (400, 176) if mobile else (840, 132)
@@ -715,48 +724,6 @@ def build_button(T, slug, label, fill="bar"):
          box(0, 0, W - 5, H - 5, T[fill], T["line"], 2),
          ptext(label, 14, (H - 5 - 7 * s) / 2, s, T["bartext"])]
     write(f"btn-{slug}", T, doc(W, H, "".join(b), "", label.title()))
-
-
-def pet_frame(T, title, bar):
-    W, H = 340, 172
-    return W, H, [window(4, 4, W - 13, H - 13, T, title, bar=bar, shadow=5)]
-
-
-def build_pet_idle(T):
-    """Default: Packet looks straight at you. Neutral, no hearts. (<summary>)"""
-    W, H, b = pet_frame(T, "PACKET.EXE", "bar2")
-    u = 4
-    cx, cy = 30, H - 13 - 3 - 23 * u - 8
-    b.append(pixels(S.CAT_SIT, CAT, cx, cy, u))
-    tx, ty = S.TAIL_ORIGIN
-    b.append(pixels(S.TAIL_UP, CAT, cx + tx * u, cy + ty * u, u, cls="tA"))
-    b.append(pixels(S.TAIL_RIGHT, CAT, cx + tx * u, cy + ty * u, u, cls="tB"))
-    css = [frames_css("tA", [(0, 70), (85, 100)], 6, True), frames_css("tB", [(70, 85)], 6, False)]
-    b.append(ptext("PET ME?", 172, 70, 2.5, T["text"]))
-    b.append(text(172, 108, "click Packet ▸", 12, T["muted"], family=MONO))
-    b.append(sparkle(300, 58, 2, T["cyan2"], 0.6, 3.4, big=3))
-    write("pet-idle", T, doc(W, H, "".join(b), "".join(css) + SPARKLE_CSS, "Pet Packet",
-                             "Packet the cat sits looking straight at you. Click to pet."))
-
-
-def build_pet_happy(T):
-    """After the click: eyes closed, hearts all around. (<details> body)"""
-    W, H, b = pet_frame(T, "PURR.EXE", "bar")
-    u = 4
-    cx, cy = 30, H - 13 - 3 - 23 * u - 8
-    b.append(pixels(S.CAT_SIT, CAT, cx, cy, u, overlays=S.EYES_HAPPY,
-                    extra=(S.TAIL_RIGHT, S.TAIL_ORIGIN)))
-    css = [".ht{animation:ht 2.6s steps(8) infinite;opacity:0}"
-           "@keyframes ht{0%{opacity:0;transform:translate(0,8px)}20%{opacity:1}"
-           "75%{opacity:1}100%{opacity:0;transform:translate(0,-22px)}}"]
-    hp = {"k": "#262A56", "p": "#FF9CC8", "w": "#FFFFFF"}
-    for (hx, hy, d) in ((cx - 8, cy + 24, 0), (cx + 70, cy + 6, 0.65), (cx + 32, cy - 10, 1.3),
-                        (cx + 94, cy + 44, 1.95)):
-        b.append(f'<g class="ht" style="animation-delay:-{d}s">{pixels(S.HEART, hp, hx, hy, 3)}</g>')
-    b.append(ptext("PRRRR...", 172, 70, 2.5, T["text"]))
-    b.append(ptext("♥ ACK ♥", 172, 100, 2.5, T["pink2"]))
-    write("pet-happy", T, doc(W, H, "".join(b), "".join(css), "Packet purrs",
-                              "Packet closes its eyes and purrs, with hearts floating around."))
 
 
 # ==========================================================================
@@ -813,9 +780,8 @@ def build_avatar_png():
 # ==========================================================================
 def main():
     os.makedirs(ASSETS, exist_ok=True)
-    # start clean, but keep the stats cards (they belong to repo_stats.py)
-    for name in os.listdir(ASSETS):
-        if name.endswith(".svg") and not name.startswith("stats"):
+    for name in os.listdir(ASSETS):          # start clean
+        if name.endswith(".svg"):
             os.remove(os.path.join(ASSETS, name))
     for T in THEMES:
         build_hero(T)
@@ -825,8 +791,7 @@ def main():
         build_quote(T)
         build_quote(T, mobile=True)
         build_button(T, "linkedin", "LINKEDIN ↗")
-        build_pet_idle(T)
-        build_pet_happy(T)
+        build_button(T, "portfolio", "PORTFOLIO ↗", fill="bar2")
         build_footer(T)
         build_footer(T, mobile=True)
     build_avatar_svg()
